@@ -10,5 +10,15 @@ resource "azurerm_databricks_virtual_network_peering" "databricks_virtual_networ
   allow_gateway_transit         = each.value.allow_gateway_transit
   allow_virtual_network_access  = each.value.allow_virtual_network_access
   use_remote_gateways           = each.value.use_remote_gateways
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 

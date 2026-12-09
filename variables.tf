@@ -12,6 +12,11 @@ Optional:
     - allow_gateway_transit
     - allow_virtual_network_access
     - use_remote_gateways
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -24,6 +29,12 @@ EOT
     allow_gateway_transit         = optional(bool)
     allow_virtual_network_access  = optional(bool)
     use_remote_gateways           = optional(bool)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
