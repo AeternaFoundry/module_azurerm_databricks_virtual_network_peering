@@ -39,6 +39,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.databricks_virtual_network_peerings : (
+        can(regex("^[a-zA-Z\\d][a-zA-Z\\d._-]{0,78}[a-zA-Z\\d_]$", v.name))
+      )
+    ])
+    error_message = "must be between 2 and 80 characters in length, begin with a letter or number, end with a letter, number or underscore, and may contain only letters, numbers, underscores, periods, or hyphens"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.databricks_virtual_network_peerings : (
         length(v.resource_group_name) <= 90
       )
     ])
@@ -84,6 +92,6 @@ EOT
     ])
     error_message = "must be a valid Azure resource ID"
   }
-  # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 1 additional provider-side validator is enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
